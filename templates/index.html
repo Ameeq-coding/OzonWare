@@ -14,60 +14,81 @@
   <div class="header">
     <!-- -----------------------------------NAVIGATION BAR-------------------------------------------------------------------------- -->
 
-    <div class="relative w-full mt-5" id="navebar">
-      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
-        <div class="inline-flex items-center space-x-2">
-          <span>
-            <svg width="30" height="30" viewBox="0 0 50 56" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
-          </span>
-          <span class="" id="logoName">0zonWare</span>
-        </div>
-        <div class="hidden lg:block">
-          <ul class="inline-flex space-x-8">
-            <li>
-              <a onclick="smoothScroll('#uploadFile')"
-                class="text-sm font-semibold text-gray-800 hover:text-gray-900 cursor-pointer">
-                Home
-              </a>
-            </li>
-            <li>
-              <a href="about\" class="text-sm font-semibold text-gray-800 hover:text-gray-900">
-                About
-              </a>
-            </li>
-            <li>
-              <a href="/api" class="text-sm font-semibold text-gray-800 hover:text-gray-900">
-                API
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div class="hidden lg:block">
-          <a href="/login">
-            <button type="button"
-              class="rounded-md px-3 py-2 text-sm font-semibold text-black  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
-              Login
-            </button>
-          </a>
-          <a href="/signup">
-            <button type="button"
-              class="rounded-md px-3 py-2 text-sm font-semibold text-black shadow-sm hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-              id="btn">
-              Sign up
-            </button>
-          </a>
-        </div>
-        <div class="lg:hidden">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="h-6 w-6 cursor-pointer">
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="6" x2="20" y2="6"></line>
-            <line x1="4" y1="18" x2="20" y2="18"></line>
-          </svg>
-        </div>
-      </div>
+<div class="relative w-full mt-5" id="navebar">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
+    <div class="inline-flex items-center space-x-2">
+      <span>
+        <svg width="30" height="30" viewBox="0 0 50 56" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+      </span>
+      <span class="" id="logoName">0zonWare</span>
     </div>
+    <div class="hidden lg:block">
+      <ul class="inline-flex space-x-8">
+        <li>
+          <a onclick="smoothScroll('#uploadFile')"
+            class="text-sm font-semibold text-gray-800 hover:text-gray-900 cursor-pointer">
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="about\" class="text-sm font-semibold text-gray-800 hover:text-gray-900">
+            About
+          </a>
+        </li>
+        <li>
+          <a href="/api" class="text-sm font-semibold text-gray-800 hover:text-gray-900">
+            API
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="hidden lg:block">
+      {% if 'username' in session %}
+        <a href="/api">
+          <button type="button"
+            class="rounded-md px-3 py-2 text-sm font-semibold text-black shadow-sm hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            id="btn">
+            Get API Key
+          </button>
+        </a>
+        <span class="ml-4 text-sm font-semibold text-gray-800 hover:text-gray-900">
+          {{ session['username'] }}
+        </span>
+        <a href="/logout">
+          <button type="button"
+            class="rounded-md px-3 py-2 text-sm font-semibold text-black shadow-sm hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            id="btn">
+            Logout
+          </button>
+        </a>
+      {% else %}
+        <a href="/login">
+          <button type="button"
+            class="rounded-md px-3 py-2 text-sm font-semibold text-black  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
+            Login
+          </button>
+        </a>
+        <a href="/signup">
+          <button type="button"
+            class="rounded-md px-3 py-2 text-sm font-semibold text-black shadow-sm hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            id="btn">
+            Sign up
+          </button>
+        </a>
+      {% endif %}
+    </div>
+    <div class="lg:hidden">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        class="h-6 w-6 cursor-pointer">
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+    </div>
+  </div>
+</div>
+
     <!-- -----------------------------------HERO SECTION-------------------------------------------------------------------------- -->
     <section class="px-3 py-5 lg:py-10" id="#home">
       <div class="grid lg:grid-cols-2 items-center justify-items-center gap-5">

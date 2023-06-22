@@ -1,8 +1,9 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'  # SQL database
+app.config['SECRET_KEY'] = 'your_secret_key'  # Set a secret key for session management
 db = SQLAlchemy(app)
 
 class User(db.Model):
@@ -23,7 +24,8 @@ def login():
         
         user = User.query.filter_by(username=username, password=password).first()
         if user:
-            return redirect('/api')
+            session['username'] = user.username  # Store the user's email in the session
+            return redirect('/logged-in')
         else:
             return "Invalid username or password"
         
@@ -47,9 +49,17 @@ def signup():
     
     return render_template('signup.html')
 
+@app.route('/logout')
+def logout():
+    session.pop('username', None)  # Remove the username from the session
+    return redirect('/')
+
 @app.route('/logged-in')
 def logged_in():
-    return "You are logged in!"
+    if 'username' in session:
+        return redirect('/')
+    else:
+        return redirect('/login')
 
 @app.route('/about')
 def about():
@@ -57,12 +67,18 @@ def about():
 
 @app.route('/api')
 def api():
-    return render_template('api.html')
+    if 'username' in session:
+        return render_template('api.html', username=session['username'])
+    else:
+        return redirect('/login')
+
+
 
 @app.route('/upload', methods=['POST'])
 def upload():
-    return render_template('index.html', )
+    return render_template('index.html')
 
 if __name__ == '__main__':
     with app.app_context():
-        app.run(debug=True)
+        db.create_all()
+    app.run(debug=True)
