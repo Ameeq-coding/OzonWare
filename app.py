@@ -6,14 +6,10 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
 db = SQLAlchemy(app)
 
 class User(db.Model):
-    email = db.Column(db.String(120), primary_key=True)
-    password = db.Column(db.String(80))
-    apikey = db.Column(db.String(80))
-
-    def __init__(self, email, password, apikey):
-        self.email = email
-        self.password = password
-        self.apikey = apikey
+    __tablename__ = 'users'
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(50), unique=True, nullable=False)
+    password = db.Column(db.String(50), nullable=False)
 
 @app.route('/')
 def home():
@@ -22,34 +18,38 @@ def home():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form['email']
+        username = request.form['username']
         password = request.form['password']
-        user = User.query.filter_by(email=email, password=password).first()
+        
+        user = User.query.filter_by(username=username, password=password).first()
         if user:
-            # User exists, redirect to a protected route or display a success message
-            return redirect(url_for('protected'))
+            return redirect('/api')
         else:
-            # Invalid credentials, display an error message
-            return render_template('login.html', error='Invalid email or password')
+            return "Invalid username or password"
+        
     return render_template('login.html')
 
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
-        email = request.form['email']
+        username = request.form['username']
         password = request.form['password']
-        apikey = request.form['apikey']
-        user = User.query.filter_by(email=email).first()
-        if user:
-            # User already exists, display an error message
-            return render_template('signup.html', error='User with this email already exists')
-        new_user = User(email=email, password=password, apikey=apikey)
+        
+        existing_user = User.query.filter_by(username=username).first()
+        if existing_user:
+            return "Username already exists"
+        
+        new_user = User(username=username, password=password)
         db.session.add(new_user)
         db.session.commit()
-        # User created, redirect to a protected route or display a success message
-        return redirect(url_for('protected'))
+        
+        return redirect('/login')
+    
     return render_template('signup.html')
 
+@app.route('/logged-in')
+def logged_in():
+    return "You are logged in!"
 
 @app.route('/about')
 def about():
