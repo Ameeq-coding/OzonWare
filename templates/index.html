@@ -112,30 +112,34 @@
     </section>
 
     
-    <!-- -----------------upload file --------------  -->
     <section id="uploadFile">
       <div class="bg-white p-3 rounded-xl w-80" id="filePicker">
-        <div class="border-2 rounded-md p-8 border-dotted w-full h-full flex flex-col items-center"
-          id="inerItemFilePicker">
-
-          <p class="font-medium text-sm mb-4 text-gray-600">or upload it manually</p>
-          <span id="spnFilePath"></span>
-          <input type="file" id="FileUpload1" style="display: none" />
-          <button id="scanButton"
-            class="bg-primary text-white font-medium text-sm py-2.5 px-6 rounded-3xl flex items-center gap-2 hover:bg-blue-[aca6e9]">
-            <a onclick="fileuploaderbtn()">Choose File</a>
-            <span>
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6 1V6M6 11V6M6 6H1M6 6H11" stroke="white" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </span>
-            
-          </button>
+        <div class="border-2 rounded-md p-8 border-dotted w-full h-full flex flex-col items-center" id="inerItemFilePicker">
+          <form action="/upload" method="POST" enctype="multipart/form-data">
+            <p class="font-medium text-sm mb-4 text-gray-600">or upload it manually</p>
+            <span id="spnFilePath"></span>
+            <div class="relative inline-block">
+              <input type="file" name="file" id="FileUpload1" class="hidden" />
+              <label for="FileUpload1" class="bg-primary text-white font-medium text-sm py-2.5 px-6 rounded-3xl flex items-center gap-2 hover:bg-blue-[aca6e9]">
+                Choose File
+                <span class="ml-2">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 1V6M6 11V6M6 6H1M6 6H11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </label>
+            </div>
+            <span id="spnFilePath"></span>
+            <button id="scanButton" class="bg-primary text-white font-medium text-sm py-2.5 px-6 rounded-xl mt-4 hover:bg-blue-[aca6e9]">
+              Upload
+            </button>
+          </form>
         </div>
       </div>
-      
     </section>
+    
+
+    <!-- api info -->
     <div class="container mx-auto px-4 py-8">
       <div class="bg-white rounded-lg shadow-lg p-6">
           <h2 class="text-2xl font-bold text-indigo-900 mb-4">Getting Started</h2>

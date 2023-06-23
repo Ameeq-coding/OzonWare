@@ -1,10 +1,13 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from flask_sqlalchemy import SQLAlchemy
+import os
+import module.pdfTofeatures as gf       #for feature geting
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'  # SQL database
 app.config['SECRET_KEY'] = 'your_secret_key'  # Set a secret key for session management
 db = SQLAlchemy(app)
+
 
 class User(db.Model):
     __tablename__ = 'users'
@@ -74,9 +77,17 @@ def api():
 
 
 
-@app.route('/upload', methods=['POST'])
+@app.route('/upload', methods=['GET', 'POST'])
 def upload():
+    if request.method == 'POST':
+        file = request.files['file']
+        if file.filename == '':
+            return "No file selected"
+
+        
+
     return render_template('index.html')
+    
 
 if __name__ == '__main__':
     with app.app_context():
