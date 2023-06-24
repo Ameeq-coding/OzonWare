@@ -1,12 +1,19 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 import os
-import module.pdfTofeatures as gf       #for feature geting
+from module.pdfTofeatures import feature_extraction       #for feature geting
+import pickle
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'  # SQL database
 app.config['SECRET_KEY'] = 'your_secret_key'  # Set a secret key for session management
 db = SQLAlchemy(app)
+# Set the upload folder
+UPLOAD_FOLDER = 'static/uploads'
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+# Load the saved model
+with open('rf_classifierPDF.pkl', 'rb') as file:
+    model_pdf = pickle.load(file)
 
 
 class User(db.Model):
@@ -76,6 +83,8 @@ def api():
         return redirect('/login')
 
 
+def prediction(file):  # features extraction
+    return str(model_pdf.predict(feature_extraction(file)))
 
 @app.route('/upload', methods=['GET', 'POST'])
 def upload():
@@ -83,10 +92,23 @@ def upload():
         file = request.files['file']
         if file.filename == '':
             return "No file selected"
+        # Save the file to the upload folder
+        filename = file.filename
+        file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        file.save(file_path)
+        result = prediction(file_path)
+        os.remove(file_path)
 
-        
+        # Prepare the response data
+        scan_result = "Your document has malware!" if result == '[1]' else "Your document is clean."
+        scan_details = "No malware found" if result == '[0]' else "Malware detected."
 
-    return render_template('index.html')
+        # Render the response.html template with the data
+        return render_template('response.html', scan_result=scan_result, scan_details=scan_details)
+
+    return "File upload failed."
+
+
     
 
 if __name__ == '__main__':

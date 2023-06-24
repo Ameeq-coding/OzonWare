@@ -27,56 +27,23 @@
                 <div class="bg-white rounded-lg shadow-lg p-6">
                     <h3 class="text-xl font-semibold mb-4">Scan Result</h3>
                     <div class="flex items-center justify-center h-40 bg-gradient-to-r from-yellow-200 via-pink-200 to-purple-200 rounded-lg shadow-lg">
-                        <p class="text-3xl font-semibold text-gray-800">Your document has malware!</p>
+                        <p class="text-3xl font-semibold text-gray-800">{{ scan_result }}</p>
                     </div>
                     <div class="mt-6">
                         <h3 class="text-xl font-semibold mb-4">Scan Details</h3>
                         <div class="bg-gray-200 p-4 rounded-lg">
-                            <p class="mb-2"><strong>Result:</strong> clean</p>
-                            <p class="mb-2"><strong>Details:</strong> No malware found</p>
+                            <p class="mb-2"><strong>Result:</strong> {{ scan_details }}</p>
                         </div>
                     </div>
                 </div>
             </section>
-            
 
             <section class="mb-8">
                 <h2 class="text-3xl font-semibold mb-6">Document Content</h2>
                 <div class="bg-white rounded-lg shadow-lg p-6 overflow-x-auto">
                     <pre class="text-gray-800 overflow-x-auto">
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque 
-sollicitudin euismod ex, eget tincidunt mi. Sed auctor tempus ullamcorper. 
-Proin sollicitudin nunc sed lectus facilisis lacinia. Suspendisse non purus finibus,
- vestibulum metus at, pulvinar mi. Ut nec elit eget justo tristique cursus in
-  vitae ligula. Sed eleifend, nulla ac malesuada fringilla, nulla nunc posuere 
-  mauris, nec fringilla lacus metus in eros. Fusce in nibh eget erat ullamcorper 
-  sagittis sed non felis. Integer dignissim interdum malesuada. In hac habitasse
-   platea dictumst. Proin facilisis est id ligula dapibus, ut pharetra nisl lobortis
-   . Mauris malesuada sem quis nisl fringilla, id placerat sapien iaculis. 
-   
-   Mauris quis eleifend arcu. Phasellus cursus erat a augue interdum, et tempus 
-   lorem scelerisque. Donec laoreet risus id dui interdum, id pellentesque nisi 
-   finibus. Suspendisse a consequat ipsum, sit amet scelerisque odio.
-
-Vestibulum ante ipsum primis in faucibus orci luctus 
-et ultrices posuere cubilia curae; Aliquam erat volutpat. Suspendisse porttitor 
-massa non ipsum elementum, eget finibus arcu bibendum. Suspendisse cursus quam 
-vitae ligula pellentesque, non eleifend nibh venenatis. In eu mi euismod, congue 
-tellus in, tincidunt orci. Vestibulum cursus efficitur lectus vitae dignissim. Nam vel 
-massa eget eros facilisis tincidunt. Curabitur at pulvinar eros, ac facilisis arcu. Duis 
-ut massa ac libero commodo vulputate id id ipsum. Vivamus semper, sem ac bibendum elementum, 
-nisl ligula placerat elit, eget condimentum nulla enim ac risus. Morbi eu lobortis metus, ac 
-tempor enim. In iaculis ante risus, a venenatis leo tristique et. Aliquam erat volutpat.
-
-Vestibulum ultrices nisi a tellus tempus posuere. Vestibulum auctor feugiat ipsum
-, et cursus sapien hendrerit id. Nulla a quam id lectus aliquam posuere. Nunc non
- odio ac urna aliquam viverra sed id libero. Nullam eu ligula nec velit vestibulum 
- ullamcorper a et felis. Curabitur eu nisl mauris. Aenean finibus, neque at pulvinar
-  vestibulum, mi nulla volutpat sapien, vitae fringilla est ligula a enim. Nulla vestibulum
-   lobortis tempus. Mauris nec orci nisi. Suspendisse id leo quam. In non tempor ex. Suspendisse
-    varius magna in mauris consectetur, sed posuere justo eleifend. Fusce aliquam, leo ut rutrum finibus, elit enim viverra velit, ac ultricies mi massa et est. In interdum nunc mauris, eu euismod metus consectetur vel. Curabitur ac est a tellus faucibus fringilla. Donec vulputate in metus in bibendum.
-
-                        </pre>
+                        <!-- Your document content will be displayed here -->
+                    </pre>
                 </div>
             </section>
         </div>
