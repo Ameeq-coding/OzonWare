@@ -10,17 +10,24 @@
     </style>
 </head>
 <body class="bg-gray-100">
-    <header class="bg-indigo-900 py-4">
-        <div class="header">
-            <header class="bg-gradient-to-r from-indigo-900 to-purple-900 py-4">
-              <div class="container mx-auto px-4 flex justify-between items-center">
-                <h1 class="text-3xl font-bold text-white">API Documentation</h1>
-                <a href="#"
-                  class="bg-indigo-500 text-white font-semibold py-2 px-4 rounded hover:bg-indigo-600 transition duration-200">Get API Key</a>
-              </div>
-            </header>
-          </div>          
-    </header>
+  <header class="bg-indigo-900 py-4">
+    <div class="header">
+      <header class="bg-gradient-to-r from-indigo-900 to-purple-900 py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+          <h1 class="text-3xl font-bold text-white">API Documentation</h1>
+          {% if username %}
+          <div>
+            <span class="text-white text-sm mr-2">User: {{ username }}</span>
+            <span class="text-white text-sm bg-indigo-500 py-1 px-3 rounded">{{ api_key }}</span>
+          </div>
+          {% else %}
+          <a href="#" class="bg-indigo-500 text-white font-semibold py-2 px-4 rounded hover:bg-indigo-600 transition duration-200">Get API Key</a>
+          {% endif %}
+        </div>
+      </header>
+    </div>
+  </header>
+  
     <main class="py-12">
         <div class="container mx-auto px-4">
             <section class="mb-8">
@@ -48,7 +55,281 @@
                   <a href="#" class="bg-indigo-500 text-white font-semibold py-2 px-4 rounded hover:bg-indigo-600 transition duration-200">Get API Key</a>
                 </div>
             </section>
-        </div>
+            <!-- ... -->
+
+<section class="mt-8">
+  <h2 class="text-2xl font-semibold mb-4">Using the API</h2>
+  <div class="bg-white rounded-lg shadow-lg p-6">
+      <h3 class="text-xl font-semibold mb-4">Python Example</h3>
+      <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-python">import requests
+
+api_key = "{{ api_key }}"
+file_path = "path/to/file.pdf"
+
+with open(file_path, 'rb') as file:
+  document_data = file.read()
+
+payload = {
+  "document": document_data
+}
+
+headers = {
+  "X-API-Key": api_key
+}
+
+response = requests.post("http://your-app-domain.com/api/scan", files=payload, headers=headers)
+data = response.json()
+
+print("Result:", data['result'])
+print("Details:", data['details'])</code></pre>
+
+      <h3 class="text-xl font-semibold mb-4 mt-8">JavaScript Example</h3>
+      <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-javascript">const apiUrl = 'http://your-app-domain.com/api/scan';
+const apiKey = '{{ api_key }}';
+const fileInput = document.getElementById('file-input');
+
+fileInput.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+  const formData = new FormData();
+  formData.append('document', file);
+
+  const options = {
+      method: 'POST',
+      headers: {
+          'X-API-Key': apiKey
+      },
+      body: formData
+  };
+
+  fetch(apiUrl, options)
+      .then(response => response.json())
+      .then(data => {
+          console.log('Result:', data.result);
+          console.log('Details:', data.details);
+      })
+      .catch(error => {
+          console.error('Error:', error);
+      });
+});</code></pre>
+
+      <h3 class="text-xl font-semibold mb-4 mt-8">Java Example</h3>
+      <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-java">// Add necessary imports
+
+public class Main {
+  public static void main(String[] args) {
+      String apiUrl = "http://your-app-domain.com/api/scan";
+      String apiKey = "{{ api_key }}";
+      String filePath = "path/to/file.pdf";
+
+      File file = new File(filePath);
+      String boundary = "*****" + Long.toString(System.currentTimeMillis()) + "*****";
+
+      try {
+          HttpURLConnection connection = (HttpURLConnection) new URL(apiUrl).openConnection();
+          connection.setRequestMethod("POST");
+          connection.setRequestProperty("X-API-Key", apiKey);
+          connection.setDoOutput(true);
+
+          String boundaryString = "--" + boundary + "\r\n";
+          String boundaryEndString = "--" + boundary + "--\r\n";
+
+          connection.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
+
+          OutputStream outputStream = connection.getOutputStream();
+          outputStream.write(boundaryString.getBytes(StandardCharsets.UTF_8));
+
+          String fileHeader = "Content-Disposition: form-data; name=\"document\"; filename=\"" + file.getName() + "\"\r\n";
+          outputStream.write(fileHeader.getBytes(StandardCharsets.UTF_8));
+
+          FileInputStream fileInputStream = new FileInputStream(file);
+          byte[] buffer = new byte[4096];
+          int bytesRead;
+          while ((bytesRead = fileInputStream.read(buffer)) != -1) {
+              outputStream.write(buffer, 0, bytesRead);
+          }
+          fileInputStream.close();
+
+          outputStream.write(boundaryEndString.getBytes(StandardCharsets.UTF_8));
+          outputStream.flush();
+          outputStream.close();
+
+          BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
+          String line;
+          StringBuilder response = new StringBuilder();
+          while ((line = reader.readLine()) != null) {
+              response.append(line);
+          }
+          reader.close();
+
+          System.out.println(response.toString());
+      } catch (IOException e) {
+          e.printStackTrace();
+      }
+  }
+}</code></pre>
+  <!-- Node.js Example -->
+  <h3 class="text-xl font-semibold mb-4 mt-8">Node.js Example</h3>
+  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-javascript">const fetch = require('node-fetch');
+
+const apiUrl = 'http://your-app-domain.com/api/scan';
+const apiKey = 'your_api_key';
+const filePath = 'path/to/file.pdf';
+
+const fs = require('fs');
+const fileData = fs.readFileSync(filePath);
+
+const formData = new FormData();
+formData.append('document', fileData);
+
+const options = {
+method: 'POST',
+headers: {
+  'X-API-Key': apiKey
+},
+body: formData
+};
+
+fetch(apiUrl, options)
+.then(response => response.json())
+.then(data => {
+  console.log('Result:', data.result);
+  console.log('Details:', data.details);
+})
+.catch(error => {
+  console.error('Error:', error);
+});</code></pre>
+
+  <!-- PHP (Laravel) Example -->
+  <h3 class="text-xl font-semibold mb-4 mt-8">PHP (Laravel) Example</h3>
+  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-php">// Install Guzzle HTTP client using Composer
+// Run: composer require guzzlehttp/guzzle
+
+use GuzzleHttp\Client;
+
+$apiUrl = 'http://your-app-domain.com/api/scan';
+$apiKey = 'your_api_key';
+$filePath = 'path/to/file.pdf';
+
+$client = new Client();
+
+$response = $client->request('POST', $apiUrl, [
+  'headers' => [
+      'X-API-Key' => $apiKey
+  ],
+  'multipart' => [
+      [
+          'name' => 'document',
+          'contents' => fopen($filePath, 'r')
+      ]
+  ]
+]);
+
+$data = json_decode($response->getBody(), true);
+
+echo 'Result: ' . $data['result'] . PHP_EOL;
+echo 'Details: ' . $data['details'] . PHP_EOL;</code></pre>
+
+  <!-- C++ Example -->
+  <h3 class="text-xl font-semibold mb-4 mt-8">C++ Example</h3>
+  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-cpp">// Include necessary libraries
+
+int main() {
+  std::string apiUrl = "http://your-app-domain.com/api/scan";
+  std::string apiKey = "your_api_key";
+  std::string filePath = "path/to/file.pdf";
+
+  std::ifstream file(filePath, std::ios::binary);
+  std::string fileData((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+
+  CURL* curl = curl_easy_init();
+  if (curl) {
+      struct curl_httppost* post = nullptr;
+      struct curl_httppost* last = nullptr;
+
+      curl_formadd(&post, &last,
+          CURLFORM_COPYNAME, "document",
+          CURLFORM_BUFFER, "file.pdf",
+          CURLFORM_BUFFERPTR, fileData.c_str(),
+          CURLFORM_BUFFERLENGTH, fileData.length(),
+          CURLFORM_END);
+
+      curl_easy_setopt(curl, CURLOPT_URL, apiUrl.c_str());
+      curl_easy_setopt(curl, CURLOPT_HTTPHEADER, curl_slist_append(nullptr, ("X-API-Key: " + apiKey).c_str()));
+      curl_easy_setopt(curl, CURLOPT_HTTPPOST, post);
+      curl_easy_perform(curl);
+
+      curl_easy_cleanup(curl);
+  }
+
+  return 0;
+}</code></pre>
+
+  <!-- Flutter Example -->
+  <h3 class="text-xl font-semibold mb-4 mt-8">Flutter Example</h3>
+  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-dart">// Add necessary imports
+
+import 'dart:io';
+import 'package:http/http.dart' as http;
+
+void main() {
+final apiUrl = 'http://your-app-domain.com/api/scan';
+final apiKey = 'your_api_key';
+final filePath = 'path/to/file.pdf';
+
+final file = File(filePath);
+final request = http.MultipartRequest('POST', Uri.parse(apiUrl));
+request.headers['X-API-Key'] = apiKey;
+request.files.add(http.MultipartFile(
+  'document',
+  file.readAsBytes().asStream(),
+  file.lengthSync(),
+  filename: file.path.split('/').last,
+));
+
+request.send().then((response) {
+  response.stream.transform(utf8.decoder).listen((value) {
+    final data = jsonDecode(value);
+    print('Result: ${data['result']}');
+    print('Details: ${data['details']}');
+  });
+}).catchError((error) {
+  print('Error: $error');
+});
+}</code></pre>
+
+  <!-- React Native Example -->
+  <h3 class="text-xl font-semibold mb-4 mt-8">React Native Example</h3>
+  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-javascript">// Add necessary imports
+
+import { Platform } from 'react-native';
+import RNFetchBlob from 'rn-fetch-blob';
+
+const apiUrl = 'http://your-app-domain.com/api/scan';
+const apiKey = 'your_api_key';
+const filePath = 'file://path/to/file.pdf';
+
+const formData = new FormData();
+formData.append('document', {
+uri: filePath,
+type: 'application/pdf',
+name: Platform.OS === 'android' ? filePath.substring(filePath.lastIndexOf('/') + 1) : 'file.pdf',
+});
+
+RNFetchBlob.fetch('POST', apiUrl, {
+'Content-Type': 'multipart/form-data',
+'X-API-Key': apiKey,
+}, formData)
+.then((response) => response.json())
+.then((data) => {
+  console.log('Result:', data.result);
+  console.log('Details:', data.details);
+})
+.catch((error) => {
+  console.error('Error:', error);
+});</code></pre>
+</section>
+
+    </div>
     </main>
 </body>
 </html>
