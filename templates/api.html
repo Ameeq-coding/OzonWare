@@ -172,7 +172,7 @@ public class Main {
   <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-javascript">const fetch = require('node-fetch');
 
 const apiUrl = 'http://your-app-domain.com/api/scan';
-const apiKey = 'your_api_key';
+const apiKey = '{{ api_key }}';
 const filePath = 'path/to/file.pdf';
 
 const fs = require('fs');
@@ -207,7 +207,7 @@ fetch(apiUrl, options)
 use GuzzleHttp\Client;
 
 $apiUrl = 'http://your-app-domain.com/api/scan';
-$apiKey = 'your_api_key';
+$apiKey = '{{ api_key }}';
 $filePath = 'path/to/file.pdf';
 
 $client = new Client();
@@ -235,7 +235,7 @@ echo 'Details: ' . $data['details'] . PHP_EOL;</code></pre>
 
 int main() {
   std::string apiUrl = "http://your-app-domain.com/api/scan";
-  std::string apiKey = "your_api_key";
+  std::string apiKey = "{{ api_key }}";
   std::string filePath = "path/to/file.pdf";
 
   std::ifstream file(filePath, std::ios::binary);
@@ -273,7 +273,7 @@ import 'package:http/http.dart' as http;
 
 void main() {
 final apiUrl = 'http://your-app-domain.com/api/scan';
-final apiKey = 'your_api_key';
+final apiKey = '{{ api_key }}';
 final filePath = 'path/to/file.pdf';
 
 final file = File(filePath);
@@ -305,7 +305,7 @@ import { Platform } from 'react-native';
 import RNFetchBlob from 'rn-fetch-blob';
 
 const apiUrl = 'http://your-app-domain.com/api/scan';
-const apiKey = 'your_api_key';
+const apiKey = '{{ api_key }}';
 const filePath = 'file://path/to/file.pdf';
 
 const formData = new FormData();
