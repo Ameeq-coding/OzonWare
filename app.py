@@ -16,6 +16,7 @@ UPLOAD_FOLDER = 'static/uploads'  # Set the upload folder path
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 from routes import *
+from apiroute import*
 
 if __name__ == '__main__':
     app.run(debug=True)

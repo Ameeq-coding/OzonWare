@@ -10,31 +10,30 @@
     </style>
 </head>
 <body class="bg-gray-100">
-  <header class="bg-indigo-900 py-4">
+  <header class="bg-white py-4">
     <div class="header">
-      <header class="bg-gradient-to-r from-indigo-900 to-purple-900 py-4">
+      
         <div class="container mx-auto px-4 flex justify-between items-center">
-          <h1 class="text-3xl font-bold text-white">API Documentation</h1>
+          <h1 class="text-3xl font-bold text-black">API Documentation</h1>
           {% if username %}
           <div>
-            <span class="text-white text-sm mr-2">User: {{ username }}</span>
+            <span class="text-black text-sm mr-2">User: {{ username }}</span>
             <span class="text-white text-sm bg-indigo-500 py-1 px-3 rounded">{{ api_key }}</span>
           </div>
           {% else %}
           <a href="#" class="bg-indigo-500 text-white font-semibold py-2 px-4 rounded hover:bg-indigo-600 transition duration-200">Get API Key</a>
           {% endif %}
         </div>
-      </header>
+      
     </div>
   </header>
   
     <main class="py-12">
         <div class="container mx-auto px-4">
             <section class="mb-8">
-                <h2 class="text-3xl font-semibold mb-6">API Documentation</h2>
                 <div class="bg-white rounded-lg shadow-lg p-6">
-                    <h3 class="text-xl font-semibold mb-4">Post a Document for Scanning</h3>
-                    <p class="mb-4">Endpoint: <code class="bg-gray-200 p-1 rounded">/api/scan</code></p>
+                    <h3 class="text-xl font-semibold mb-4">Post a Document for scanning</h3>
+                    <p class="mb-4">Endpoint: <code class="bg-gray-200 p-1 rounded">/api/scanpdf</code></p>
                     <p class="mb-4">Method: <code class="bg-gray-200 p-1 rounded">POST</code></p>
                     <p class="mb-4">Request Body:</p>
                     <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-json">{
@@ -77,14 +76,14 @@ headers = {
   "X-API-Key": api_key
 }
 
-response = requests.post("http://your-app-domain.com/api/scan", files=payload, headers=headers)
+response = requests.post("http://your-app-domain.com/api/scanpdf", files=payload, headers=headers)
 data = response.json()
 
 print("Result:", data['result'])
 print("Details:", data['details'])</code></pre>
 
       <h3 class="text-xl font-semibold mb-4 mt-8">JavaScript Example</h3>
-      <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-javascript">const apiUrl = 'http://your-app-domain.com/api/scan';
+      <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-javascript">const apiUrl = 'http://your-app-domain.com/api/scanpdf';
 const apiKey = '{{ api_key }}';
 const fileInput = document.getElementById('file-input');
 
@@ -117,7 +116,7 @@ fileInput.addEventListener('change', (event) => {
 
 public class Main {
   public static void main(String[] args) {
-      String apiUrl = "http://your-app-domain.com/api/scan";
+      String apiUrl = "http://your-app-domain.com/api/scanpdf";
       String apiKey = "{{ api_key }}";
       String filePath = "path/to/file.pdf";
 
@@ -171,7 +170,7 @@ public class Main {
   <h3 class="text-xl font-semibold mb-4 mt-8">Node.js Example</h3>
   <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-javascript">const fetch = require('node-fetch');
 
-const apiUrl = 'http://your-app-domain.com/api/scan';
+const apiUrl = 'http://your-app-domain.com/api/scanpdf';
 const apiKey = '{{ api_key }}';
 const filePath = 'path/to/file.pdf';
 
@@ -206,7 +205,7 @@ fetch(apiUrl, options)
 
 use GuzzleHttp\Client;
 
-$apiUrl = 'http://your-app-domain.com/api/scan';
+$apiUrl = 'http://your-app-domain.com/api/scanpdf';
 $apiKey = '{{ api_key }}';
 $filePath = 'path/to/file.pdf';
 
@@ -234,7 +233,7 @@ echo 'Details: ' . $data['details'] . PHP_EOL;</code></pre>
   <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-cpp">// Include necessary libraries
 
 int main() {
-  std::string apiUrl = "http://your-app-domain.com/api/scan";
+  std::string apiUrl = "http://your-app-domain.com/api/scanpdf";
   std::string apiKey = "{{ api_key }}";
   std::string filePath = "path/to/file.pdf";
 
@@ -272,7 +271,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 
 void main() {
-final apiUrl = 'http://your-app-domain.com/api/scan';
+final apiUrl = 'http://your-app-domain.com/api/scanpdf';
 final apiKey = '{{ api_key }}';
 final filePath = 'path/to/file.pdf';
 
@@ -304,7 +303,7 @@ request.send().then((response) {
 import { Platform } from 'react-native';
 import RNFetchBlob from 'rn-fetch-blob';
 
-const apiUrl = 'http://your-app-domain.com/api/scan';
+const apiUrl = 'http://your-app-domain.com/api/scanpdf';
 const apiKey = '{{ api_key }}';
 const filePath = 'file://path/to/file.pdf';
 
