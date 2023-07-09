@@ -4,29 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>API Documentation</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <style>
-        /* Custom CSS styles can be added here */
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">  
+  <link rel="stylesheet" href="static/style.css" />
+
 </head>
-<body class="bg-gray-100">
-  <header class="bg-white py-4">
+<body>
     <div class="header">
       
-        <div class="container mx-auto px-4 flex justify-between items-center">
+        <div class="container mx-auto p-6 flex justify-between items-center">
           <h1 class="text-3xl font-bold text-black">API Documentation</h1>
           {% if username %}
           <div>
             <span class="text-black text-sm mr-2">User: {{ username }}</span>
-            <span class="text-white text-sm bg-indigo-500 py-1 px-3 rounded">{{ api_key }}</span>
-          </div>
+            <span id="apiKeyForCopy" class="text-black text-sm bg-gray-200 py-1 px-3 rounded">{{ api_key }}</span>
+            <div id="copyImage" class="inline-block mx-3" onclick="copyText('apiKeyForCopy')">
+              <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+            </div>
+            </div>
           {% else %}
           <a href="#" class="bg-indigo-500 text-white font-semibold py-2 px-4 rounded hover:bg-indigo-600 transition duration-200">Get API Key</a>
           {% endif %}
         </div>
       
     </div>
-  </header>
   
     <main class="py-12">
         <div class="container mx-auto px-4">
@@ -47,20 +47,20 @@
                 </div>
             </section>
 
-            <section>
-                <h2 class="text-2xl font-semibold mb-4">Get API Key</h2>
-                <div class="bg-white rounded-lg shadow-lg p-6">
-                  <p class="mb-4">To obtain your unique API key, please visit:</p>
-                  <a href="#" class="bg-indigo-500 text-white font-semibold py-2 px-4 rounded hover:bg-indigo-600 transition duration-200">Get API Key</a>
-                </div>
-            </section>
+           
             <!-- ... -->
 
 <section class="mt-8">
   <h2 class="text-2xl font-semibold mb-4">Using the API</h2>
   <div class="bg-white rounded-lg shadow-lg p-6">
+    <div class="flex justify-between">
       <h3 class="text-xl font-semibold mb-4">Python Example</h3>
-      <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-python">import requests
+      <div id="copyImage" class="inline-block mx-3" onclick="copyText('pythonCodeCopy')">
+        <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+      </div>
+    </div>
+      
+      <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code id="pythonCodeCopy" class="language-python">import requests
 
 api_key = "{{ api_key }}"
 file_path = "path/to/file.pdf"
@@ -82,8 +82,14 @@ data = response.json()
 print("Result:", data['result'])
 print("Details:", data['details'])</code></pre>
 
-      <h3 class="text-xl font-semibold mb-4 mt-8">JavaScript Example</h3>
-      <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-javascript">const apiUrl = 'http://your-app-domain.com/api/scanpdf';
+<div class="flex justify-between items-center">
+  <h3 class="text-xl font-semibold mb-4 mt-8">JavaScript Example</h3>
+  <div id="copyImage" class="inline-block mx-3" onclick="copyText('javascriptCodeCopy')">
+    <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+  </div>
+</div>
+      
+      <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code id="javascriptCodeCopy" class="language-javascript">const apiUrl = 'http://your-app-domain.com/api/scanpdf';
 const apiKey = '{{ api_key }}';
 const fileInput = document.getElementById('file-input');
 
@@ -111,8 +117,14 @@ fileInput.addEventListener('change', (event) => {
       });
 });</code></pre>
 
-      <h3 class="text-xl font-semibold mb-4 mt-8">Java Example</h3>
-      <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-java">// Add necessary imports
+<div class="flex justify-between items-center">
+  <h3 class="text-xl font-semibold mb-4 mt-8">Java Example</h3>
+  <div id="copyImage" class="inline-block mx-3" onclick="copyText('javaCodeCopy')">
+    <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+  </div>
+</div>
+      
+      <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code id="javaCodeCopy" class="language-java">// Add necessary imports
 
 public class Main {
   public static void main(String[] args) {
@@ -167,8 +179,14 @@ public class Main {
   }
 }</code></pre>
   <!-- Node.js Example -->
-  <h3 class="text-xl font-semibold mb-4 mt-8">Node.js Example</h3>
-  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-javascript">const fetch = require('node-fetch');
+  <div class="flex justify-between items-center">
+    <h3 class="text-xl font-semibold mb-4 mt-8">Node.js Example</h3>
+    <div id="copyImage" class="inline-block mx-3" onclick="copyText('nodeCodeCopy')">
+      <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+    </div>
+  </div>
+  
+  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code id="nodeCodeCopy" class="language-javascript">const fetch = require('node-fetch');
 
 const apiUrl = 'http://your-app-domain.com/api/scanpdf';
 const apiKey = '{{ api_key }}';
@@ -199,8 +217,14 @@ fetch(apiUrl, options)
 });</code></pre>
 
   <!-- PHP (Laravel) Example -->
-  <h3 class="text-xl font-semibold mb-4 mt-8">PHP (Laravel) Example</h3>
-  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-php">// Install Guzzle HTTP client using Composer
+  <div class="flex justify-between items-center">
+    <h3 class="text-xl font-semibold mb-4 mt-8">PHP (Laravel) Example</h3>
+    <div id="copyImage" class="inline-block mx-3" onclick="copyText('phpCodeCopy')">
+      <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+    </div>
+  </div>
+  
+  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code id="phpCodeCopy" class="language-php">// Install Guzzle HTTP client using Composer
 // Run: composer require guzzlehttp/guzzle
 
 use GuzzleHttp\Client;
@@ -229,8 +253,14 @@ echo 'Result: ' . $data['result'] . PHP_EOL;
 echo 'Details: ' . $data['details'] . PHP_EOL;</code></pre>
 
   <!-- C++ Example -->
-  <h3 class="text-xl font-semibold mb-4 mt-8">C++ Example</h3>
-  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-cpp">// Include necessary libraries
+  <div class="flex justify-between items-center">
+    <h3 class="text-xl font-semibold mb-4 mt-8">C++ Example</h3>
+    <div id="copyImage" class="inline-block mx-3" onclick="copyText('cplusCodeCopy')">
+      <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+    </div>
+  </div>
+  
+  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code id="cplusCodeCopy" class="language-cpp">// Include necessary libraries
 
 int main() {
   std::string apiUrl = "http://your-app-domain.com/api/scanpdf";
@@ -264,8 +294,13 @@ int main() {
 }</code></pre>
 
   <!-- Flutter Example -->
+  <div class="flex justify-between items-center">
   <h3 class="text-xl font-semibold mb-4 mt-8">Flutter Example</h3>
-  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-dart">// Add necessary imports
+    <div id="copyImage" class="inline-block mx-3" onclick="copyText('flutterCodeCopy')">
+      <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+    </div>
+  </div>
+  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code id="flutterCodeCopy" class="language-dart">// Add necessary imports
 
 import 'dart:io';
 import 'package:http/http.dart' as http;
@@ -297,8 +332,13 @@ request.send().then((response) {
 }</code></pre>
 
   <!-- React Native Example -->
+  <div class="flex justify-between items-center">
   <h3 class="text-xl font-semibold mb-4 mt-8">React Native Example</h3>
-  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code class="language-javascript">// Add necessary imports
+      <div id="copyImage" class="inline-block mx-3" onclick="copyText('reactnativeCodeCopy')">
+        <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+      </div>
+    </div>
+  <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code id="reactnativeCodeCopy" class="language-javascript">// Add necessary imports
 
 import { Platform } from 'react-native';
 import RNFetchBlob from 'rn-fetch-blob';
@@ -330,5 +370,7 @@ RNFetchBlob.fetch('POST', apiUrl, {
 
     </div>
     </main>
+    
+  <script src="static/script.js"></script>
 </body>
 </html>

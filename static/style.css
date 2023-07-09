@@ -38,6 +38,10 @@ body {
 #btn:hover {
   transform: scale(1.1);
 }
+#copyImage:hover {
+  cursor: pointer;
+  transform: scale(1.1);
+}
 #btnScan {
   height: 5rem;
   width: 13rem;

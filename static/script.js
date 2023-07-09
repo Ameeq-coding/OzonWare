@@ -4,15 +4,17 @@ function smoothScroll(target) {
   });
 }
 
-// function fileuploaderbtn() {
-//   var fileupload = $("#FileUpload1");
-//   var filePath = $("#spnFilePath");
-//   var button = $("#scanButton");
-//   button.click(function () {
-//     fileupload.click();
-//   });
-//   fileupload.change(function () {
-//     var fileName = $(this).val().split('\\')[$(this).val().split('\\').length - 1];
-//     filePath.html("<b>Selected File: </b>" + fileName);
-//   });
-// };
+function fileuploaderbtn() {
+  var fileupload = $("#FileUpload1");
+  var filePath = $("#spnFilePath");
+  fileupload.change(function () {
+    var fileName = $(this).val().split('\\')[$(this).val().split('\\').length - 1];
+    filePath.html("Selected File: " + `<b>${fileName}</b>`);
+  });
+};
+
+function copyText(id) {
+  var text = document.getElementById(id).innerText;
+  
+  navigator.clipboard.writeText(text);
+}

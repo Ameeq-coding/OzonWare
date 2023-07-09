@@ -89,8 +89,7 @@ def upload():
         if file.filename == '':
             return "No file selected"
         # Save the file to the upload folder
-        filename = file.filename
-        file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        file_path = os.path.join(app.config['UPLOAD_FOLDER'], 'target.pdf')
         file.save(file_path)
         result = scanpdf(file_path)
         os.remove(file_path)
