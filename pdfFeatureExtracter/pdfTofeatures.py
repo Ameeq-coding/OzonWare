@@ -289,4 +289,5 @@ def feature_extraction(filepath):
     output = stdout.readlines()
     if len(output) == 24:
         features.append(extract_featues(output))
+        print(features)
     return features

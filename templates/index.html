@@ -94,7 +94,7 @@
         </div>
       </div>
     </div>
-    
+
 
     <!-- -----------------------------------HERO SECTION-------------------------------------------------------------------------- -->
     <section class="px-3 py-5 lg:py-10" id="#home">
@@ -118,15 +118,16 @@
       </div>
     </section>
 
-    
+
     <section id="uploadFile">
       <div class="bg-white p-3 rounded-xl w-80" id="filePicker">
         <div class="border-2 rounded-md p-8 border-dotted w-full h-full flex flex-col items-center" id="inerItemFilePicker">
           <form action="/upload" method="POST" enctype="multipart/form-data">
-            <h2 class="font-medium text-sm mb-4 text-gray-600">Upload Manually</h2>
-            <p id="spnFilePath">Select file</p>
+            <h2 class="font-medium text-sm mb-4 text-gray-600">Upload a File for Malware Scan</h2>
+            <p class="text-xs text-gray-400 mb-2">Supported File Types: .pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx</p>
+            <p id="spnFilePath">Select a file</p>
             <div class="relative inline-block">
-              <input type="file" name="file" id="FileUpload1" class="hidden" />
+              <input type="file" name="file" id="FileUpload1" class="hidden" accept=".pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx" />
               <label for="FileUpload1" onclick="fileuploaderbtn()" class="bg-primary text-white font-medium text-sm py-2.5 px-6 rounded-3xl flex items-center gap-2 hover:bg-blue-[aca6e9]">
                 Choose File
                 <span class="ml-2">
@@ -144,6 +145,7 @@
       </div>
     </section>
     
+
 
     <!-- api info -->
     <div id="apiInfo" class="container mx-auto px-4 py-8">
@@ -201,7 +203,14 @@
   <script src="static/script.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
   <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
-  
+  <script>
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const section = urlParams.get('section');
+    if (section === 'uploadfile') {
+      smoothScroll('#uploadFile');
+    }
+  </script>
 </body>
 
 </html>

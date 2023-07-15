@@ -1,11 +1,9 @@
-from flask import render_template, request, redirect, session, jsonify
+from flask import render_template, request, redirect, session, url_for,flash
 import os
-import hashlib
-import random
-import string
 from app import app, db
 from database.database import User
 from MLmodels.MLmodelLoading import scanpdf
+from MLmodels.officeScanner import scanofficefile
 
 @app.route('/')
 def home():
@@ -87,18 +85,44 @@ def upload():
     if request.method == 'POST':
         file = request.files['file']
         if file.filename == '':
-            return "No file selected"
-        # Save the file to the upload folder
-        file_path = os.path.join(app.config['UPLOAD_FOLDER'], 'target.pdf')
-        file.save(file_path)
-        result = scanpdf(file_path)
-        os.remove(file_path)
+            #return "No file selected"
+            pass
 
-        # Prepare the response data
-        scan_result = "Your document has malware!" if result == '[1]' else "Your document is clean."
-        scan_details = "No malware found" if result == '[0]' else "Malware detected."
+        # Supported file extensions for analysis
+        supported_extensions = ['.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx']
+        pdf_extensions = ['.pdf']
 
-        # Render the response.html template with the data
-        return render_template('response.html', scan_result=scan_result, scan_details=scan_details)
+        # Check if the file extension is supported
+        _, file_extension = os.path.splitext(file.filename)
+        if file_extension.lower() in supported_extensions:
+            # Save the file to the upload folder
+            file_path = os.path.join(app.config['UPLOAD_FOLDER'], 'target' + file_extension)
+            file.save(file_path)
+            result = scanofficefile(file_path)
+            os.remove(file_path)
+            # Prepare the response data
+            scan_result = "Your document has malware!" if result == '[1]' else "Your document is clean."
+            scan_details = "No malware found" if result == '[0]' else "Malware detected."
 
-    return "File upload failed."
+            # Render the response.html template with the data
+            return render_template('response.html', scan_result=scan_result, scan_details=scan_details)
+        elif file_extension.lower() in pdf_extensions:
+            # Save the file to the upload folder
+            file_path = os.path.join(app.config['UPLOAD_FOLDER'], 'target.pdf')
+            file.save(file_path)
+            result = scanpdf(file_path)
+            os.remove(file_path)
+            # Prepare the response data
+            scan_result = "Your document has malware!" if result == '[1]' else "Your document is clean."
+            scan_details = "No malware found" if result == '[0]' else "Malware detected."
+
+            # Render the response.html template with the data
+            return render_template('response.html', scan_result=scan_result, scan_details=scan_details)
+        else:
+            flash('Wrong file type. Only .doc, .docx, .xls, .xlsx, .ppt, .pptx, and .pdf files are allowed.', 'error')
+            return redirect(url_for('home', section='uploadfile'))     
+
+        
+
+    return render_template('index.html')
+

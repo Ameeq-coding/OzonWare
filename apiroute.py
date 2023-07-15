@@ -6,7 +6,9 @@ import string
 from app import app, db
 from database.database import User
 from MLmodels.MLmodelLoading import scanpdf
+from MLmodels.officeScanner import scanofficefile
 
+office_EXTENSIONS = {'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'}
 
 
 def generate_api_key(email):
@@ -55,6 +57,8 @@ def check_api_key(api_key):
 
     return result
         
+
+
 @app.route('/api/scanpdf', methods=['POST'])
 def api_scan():
     """
@@ -85,9 +89,38 @@ def api_scan():
             }
             return jsonify(response_data), 400
 
-        # Save the file to the upload folder
+        # Check if the file has a office extension
         filename = file.filename
-        file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        file_extension = os.path.splitext(filename)[1].lower()
+        if allowed_file(filename,office_EXTENSIONS):
+            # Save the file to the upload folder
+            file_path = os.path.join(app.config['UPLOAD_FOLDER'], 'target'+file_extension)
+            file.save(file_path)
+
+            result = scanofficefile(file_path)
+            os.remove(file_path)
+
+            # Prepare the response data
+            scan_result = "clean" if result == 0 else "malware"
+            scan_details = "No malware found." if result == 0 else "Malware detected."
+
+            response_data = {
+                "result": scan_result,
+                "details": scan_details
+            }
+
+            return jsonify(response_data), 200
+        
+
+        if not allowed_file(filename,{'pdf'}):
+            response_data = {
+                "result": "error",
+                "details": "Invalid file format. Only PDF and office files are supported."
+            }
+            return jsonify(response_data), 400
+
+        # Save the file to the upload folder
+        file_path = os.path.join(app.config['UPLOAD_FOLDER'], 'target.pdf')
         file.save(file_path)
 
         result = scanpdf(file_path)
@@ -109,3 +142,10 @@ def api_scan():
             "details": "Invalid request method."
         }
         return jsonify(response_data), 405
+
+def allowed_file(filename,ALLOWED_EXTENSIONS):
+    """
+    Check if the file has a valid extension.
+    """
+    return '.' in filename and \
+           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS

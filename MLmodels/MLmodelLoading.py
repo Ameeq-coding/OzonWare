@@ -27,5 +27,4 @@ def scanpdf(file):
     
     # Convert the prediction to a string representation
     result = str(prediction)
-    
     return result
