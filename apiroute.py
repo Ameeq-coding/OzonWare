@@ -59,7 +59,7 @@ def check_api_key(api_key):
         
 
 
-@app.route('/api/scanpdf', methods=['POST'])
+@app.route('/api/scan', methods=['POST'])
 def api_scan():
     """
     Handle the API scan request.

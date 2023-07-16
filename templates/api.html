@@ -6,6 +6,10 @@
     <title>API Documentation</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">  
   <link rel="stylesheet" href="static/style.css" />
+  <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
 
 </head>
 <body>
@@ -18,7 +22,7 @@
             <span class="text-black text-sm mr-2">User: {{ username }}</span>
             <span id="apiKeyForCopy" class="text-black text-sm bg-gray-200 py-1 px-3 rounded">{{ api_key }}</span>
             <div id="copyImage" class="inline-block mx-3" onclick="copyText('apiKeyForCopy')">
-              <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+              <i class="fa fa-clipboard" aria-hidden="true"></i>
             </div>
             </div>
           {% else %}
@@ -56,7 +60,7 @@
     <div class="flex justify-between">
       <h3 class="text-xl font-semibold mb-4">Python Example</h3>
       <div id="copyImage" class="inline-block mx-3" onclick="copyText('pythonCodeCopy')">
-        <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+        <i class="fa fa-clipboard" aria-hidden="true"></i> 
       </div>
     </div>
       
@@ -85,7 +89,7 @@ print("Details:", data['details'])</code></pre>
 <div class="flex justify-between items-center">
   <h3 class="text-xl font-semibold mb-4 mt-8">JavaScript Example</h3>
   <div id="copyImage" class="inline-block mx-3" onclick="copyText('javascriptCodeCopy')">
-    <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+    <i class="fa fa-clipboard" aria-hidden="true"></i> 
   </div>
 </div>
       
@@ -120,7 +124,7 @@ fileInput.addEventListener('change', (event) => {
 <div class="flex justify-between items-center">
   <h3 class="text-xl font-semibold mb-4 mt-8">Java Example</h3>
   <div id="copyImage" class="inline-block mx-3" onclick="copyText('javaCodeCopy')">
-    <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+    <i class="fa fa-clipboard" aria-hidden="true"></i> 
   </div>
 </div>
       
@@ -182,7 +186,7 @@ public class Main {
   <div class="flex justify-between items-center">
     <h3 class="text-xl font-semibold mb-4 mt-8">Node.js Example</h3>
     <div id="copyImage" class="inline-block mx-3" onclick="copyText('nodeCodeCopy')">
-      <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+      <i class="fa fa-clipboard" aria-hidden="true"></i>  
     </div>
   </div>
   
@@ -220,7 +224,7 @@ fetch(apiUrl, options)
   <div class="flex justify-between items-center">
     <h3 class="text-xl font-semibold mb-4 mt-8">PHP (Laravel) Example</h3>
     <div id="copyImage" class="inline-block mx-3" onclick="copyText('phpCodeCopy')">
-      <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+      <i class="fa fa-clipboard" aria-hidden="true"></i> 
     </div>
   </div>
   
@@ -256,7 +260,7 @@ echo 'Details: ' . $data['details'] . PHP_EOL;</code></pre>
   <div class="flex justify-between items-center">
     <h3 class="text-xl font-semibold mb-4 mt-8">C++ Example</h3>
     <div id="copyImage" class="inline-block mx-3" onclick="copyText('cplusCodeCopy')">
-      <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+      <i class="fa fa-clipboard" aria-hidden="true"></i> 
     </div>
   </div>
   
@@ -297,7 +301,7 @@ int main() {
   <div class="flex justify-between items-center">
   <h3 class="text-xl font-semibold mb-4 mt-8">Flutter Example</h3>
     <div id="copyImage" class="inline-block mx-3" onclick="copyText('flutterCodeCopy')">
-      <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+      <i class="fa fa-clipboard" aria-hidden="true"></i> 
     </div>
   </div>
   <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code id="flutterCodeCopy" class="language-dart">// Add necessary imports
@@ -335,7 +339,7 @@ request.send().then((response) {
   <div class="flex justify-between items-center">
   <h3 class="text-xl font-semibold mb-4 mt-8">React Native Example</h3>
       <div id="copyImage" class="inline-block mx-3" onclick="copyText('reactnativeCodeCopy')">
-        <img class="h-5 w-5 object-cover lg:w-[500px] lg:h-[500px] background" src="static/copy-icon.png" alt="copy icon">
+        <i class="fa fa-clipboard" aria-hidden="true"></i> 
       </div>
     </div>
   <pre class="bg-gray-200 p-4 rounded-lg text-sm"><code id="reactnativeCodeCopy" class="language-javascript">// Add necessary imports
@@ -371,6 +375,69 @@ RNFetchBlob.fetch('POST', apiUrl, {
     </div>
     </main>
     
+    <!-- This is an Footer -->
+    <footer class="footer-distributed">
+      <div class="footer-left">
+        <h3>Company<span>logo</span></h3>
+
+        <p class="footer-links">
+          <a
+            onclick="smoothScroll('#uploadFile')"
+            class="text-sm font-semibold text-gray-800 hover:text-gray-900 cursor-pointer"
+          >
+            Home
+          </a>
+          <a
+            onclick="smoothScroll('#features')"
+            class="text-sm font-semibold text-gray-800 hover:text-gray-900 cursor-pointer"
+          >
+            Features
+          </a>
+          <a
+            onclick="smoothScroll('#download')"
+            class="text-sm font-semibold text-gray-800 hover:text-gray-900 cursor-pointer"
+          >
+            App
+          </a>
+        </p>
+
+        <p class="footer-company-name">OzoneWare Copy Right © 2023</p>
+      </div>
+
+      <div class="footer-center">
+        <div>
+          <i class="fa fa-map-marker"></i>
+          <p><span>444 S. Cedros Ave</span> Solana Beach, California</p>
+        </div>
+
+        <div>
+          <i class="fa fa-phone"></i>
+          <p>+1.555.555.5555</p>
+        </div>
+
+        <div>
+          <i class="fa fa-envelope"></i>
+          <p><a href="mailto:support@company.com">support@company.com</a></p>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <p class="footer-company-about">
+          <span>About the company</span>
+          Lorem ipsum dolor sit amet, consectateur adispicing elit. Fusce
+          euismod convallis velit, eu auctor lacus vehicula sit amet.
+        </p>
+
+        <div class="footer-icons">
+          <a href="#"><i class="fa fa-facebook"></i></a>
+          <a href="#"><i class="fa fa-twitter"></i></a>
+          <a href="#"><i class="fa fa-linkedin"></i></a>
+          <a href="#"><i class="fa fa-github"></i></a>
+        </div>
+      </div>
+    </footer>
+
+
   <script src="static/script.js"></script>
 </body>
 </html>
