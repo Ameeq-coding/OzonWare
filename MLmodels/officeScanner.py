@@ -1,5 +1,4 @@
 from oletools.olevba import VBA_Parser, VBA_Scanner
-import os
 
 def scanofficefile(file_path):
     try:
