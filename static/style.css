@@ -52,6 +52,9 @@ body {
   background-color: #e5e0f0;
  
 }
+.logoImage{
+  width: 5vw;
+}
 .bug {
   position: absolute;
   height: 100vh;

@@ -101,8 +101,8 @@ def upload():
             result = scanofficefile(file_path)
             os.remove(file_path)
             # Prepare the response data
-            scan_result = "Your document has malware!" if result == '[1]' else "Your document is clean."
-            scan_details = "No malware found" if result == '[0]' else "Malware detected."
+            scan_result = "Your document has malware!" if result == 1 else "Your document is clean."
+            scan_details = "No malware found" if result == 0 else "Malware detected."
 
             # Render the response.html template with the data
             return render_template('response.html', scan_result=scan_result, scan_details=scan_details)
