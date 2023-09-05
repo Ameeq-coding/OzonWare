@@ -346,19 +346,18 @@
                 Supported File Types: .pdf, .doc, .docx, .xls, .xlsx, .ppt,
                 .pptx
               </p>
-              <p id="spnFilePath font-bold">Select a file</p>
+              <p id="spnFilePath">Select a file</p>
               <div class="relative inline-block">
                 <input
                   type="file"
                   name="file"
                   id="FileUpload1"
                   class="hidden"
-                  onchange="fileuploaderbtn()"
                   accept=".pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx"
                 />
                 <label
                   for="FileUpload1"
-                  
+                  onclick="fileuploaderbtn()"
                   class="bg-primary text-white font-medium text-sm py-2.5 px-6 rounded-3xl flex items-center gap-2 hover:bg-blue-[aca6e9]"
                 >
                   Choose File
@@ -494,10 +493,10 @@
       <!-- Download app -->
       <div id="download" class="basic-5">
         <div class="container px-4 sm:px-8 lg:grid lg:grid-cols-2">
-          <div class="mb-16 lg:mb-0">
-            <img src="static/conclusion-smartphone.png" alt="alternative" />
-          </div>
-          <div class="lg:mt-24 xl:mt-44 xl:ml-12">
+          <div class="mb-10 lg:mb-0">
+            <img src="static/conclusion-smartphone.png" alt="alternative" style="width: 55%; height: auto;" />
+          </div>          
+          <div class="lg:mt-24 xl:mt-44 xl:ml-12 mr-10">
             <p class="mb-9 text-gray-800 text-3xl leading-10">
               Malware Detection in Documents don’t get much better than
               OzoneWare. Download it today
