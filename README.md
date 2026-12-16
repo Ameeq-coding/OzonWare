@@ -1,11 +1,31 @@
-# OzonWare - Flask App and API for Malware Detection
+# OzonWare
 
-OzonWare is a Flask-based web application and API that provides malware detection capabilities. It allows users to upload files and scans them for potential malware threats. The application leverages machine learning algorithms to analyze the uploaded files and provide an assessment of their safety.
+Machine-learning malware detection with a Flask web application and REST API.
+
+## Overview
+
+OzonWare lets users upload a file, scans it with a machine-learning model, and returns a safety assessment through a web interface or API. It was built as a computer-science final-year project exploring how ML can support practical malware triage.
 
 ## Features
 
-- User registration and authentication: Users can create accounts and authenticate to access the application and API.
-- File upload: Users can upload files to be scanned for malware.
-- Malware detection: The application utilizes machine learning algorithms to detect potential malware threats in the uploaded files.
-- Scan reports: Users can view detailed reports on the scan results, including the detected threats and additional information.
-- RESTful API: The application provides an API for programmatic access to the malware detection functionality.
+- User registration and authentication
+- File upload and scanning workflow
+- Machine-learning malware classification
+- Scan reports with assessment results
+- RESTful API for programmatic access
+- Companion Flutter app concept for mobile scanning
+
+## Tech stack
+
+- Python and Flask
+- Machine learning / Jupyter experimentation
+- REST API design
+- Flutter companion app
+
+## Security note
+
+This is an educational/research project, not a replacement for production antivirus or endpoint protection. Do not upload sensitive or live malicious files to public deployments.
+
+## Builder
+
+[Zaid Zaid](https://github.com/Ameeq-coding) — Generative AI Engineer, AI security builder, MSc Technology Management with Cyber Security.
